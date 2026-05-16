@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Mobile App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Today</p>
+        <h1>Manage tasks</h1>
+      </div>
+    </header>
+
+    <section class="app-view active" data-view-panel="tasks">
+      <section class="summary-grid" aria-label="Task summary">
+        <article class="summary-card pending">
+          <span id="pendingCount">0</span>
+          <p>Pending</p>
+        </article>
+        <article class="summary-card current">
+          <span id="currentCount">0</span>
+          <p>Current</p>
+        </article>
+        <article class="summary-card delay">
+          <span id="delayCount">0</span>
+          <p>Delay</p>
+        </article>
+        <article class="summary-card completed">
+          <span id="completedCount">0</span>
+          <p>Completed</p>
+        </article>
+      </section>
+
+      <nav class="filter-tabs" aria-label="Task filters">
+        <button class="active" type="button" data-filter="all">All</button>
+        <button type="button" data-filter="pending">Pending</button>
+        <button type="button" data-filter="current">Current</button>
+        <button type="button" data-filter="delay">Delay</button>
+        <button type="button" data-filter="completed">Done</button>
+      </nav>
+
+      <section class="task-section">
+        <div class="section-title">
+          <h2 id="listTitle">All tasks</h2>
+          <p id="taskTotal">0 tasks</p>
+        </div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty-state" id="emptyState">
+          <h3>No tasks yet</h3>
+          <p>Add your first task and it will stay saved on this device.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="app-view" data-view-panel="calendar">
+      <div class="section-title">
+        <h2>Calendar</h2>
+        <p id="calendarTotal">0 tasks</p>
+      </div>
+
+      <section class="calendar-panel" aria-label="Monthly calendar">
+        <div class="calendar-header">
+          <button class="calendar-nav-button" id="prevMonthButton" type="button" aria-label="Previous month">&lt;</button>
+          <h3 id="calendarMonthLabel">Month</h3>
+          <button class="calendar-nav-button" id="nextMonthButton" type="button" aria-label="Next month">&gt;</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="calendar-day-panel">
+        <div class="section-title">
+          <h2 id="selectedDateLabel">Today</h2>
+          <p id="selectedDateTotal">0 tasks</p>
+        </div>
+        <div class="calendar-list" id="calendarList"></div>
+      </section>
+
+      <div class="empty-state" id="calendarEmpty">
+        <h3>No tasks on this date</h3>
+        <p>Select another date or add a task for this day.</p>
+      </div>
+    </section>
+
+    <section class="app-view settings-view" data-view-panel="settings">
+      <div class="section-title">
+        <h2>Settings</h2>
+        <p>Preferences</p>
+      </div>
+
+      <div class="settings-profile">
+        <div class="settings-avatar">TD</div>
+        <div>
+          <h3>Todo Mobile</h3>
+          <p>Your tasks are saved on this device.</p>
+        </div>
+      </div>
+
+      <div class="settings-panel">
+        <div class="settings-panel-title">
+          <h3>Appearance</h3>
+          <p>Personalize the app</p>
+        </div>
+        <button class="settings-row" id="darkModeButton" type="button" aria-pressed="false">
+          <span class="settings-row-icon">DM</span>
+          <span class="settings-row-copy">
+            <strong>Dark mode</strong>
+            <small>Use a darker color theme.</small>
+          </span>
+          <span class="settings-row-status" id="darkModeStatus">Off</span>
+          <span class="settings-switch" aria-hidden="true">
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="settings-panel danger-panel">
+        <div class="settings-panel-title">
+          <h3>Manage Data</h3>
+          <p>Remove saved tasks</p>
+        </div>
+        <div class="settings-actions">
+          <button class="settings-row compact" id="clearCompletedButton" type="button">
+            <span class="settings-row-icon">OK</span>
+            <span class="settings-row-copy">
+              <strong>Clear completed</strong>
+              <small>Delete only finished tasks.</small>
+            </span>
+          </button>
+          <button class="settings-row compact danger" id="clearAllButton" type="button">
+            <span class="settings-row-icon">DEL</span>
+            <span class="settings-row-copy">
+              <strong>Clear all tasks</strong>
+              <small>Delete every saved task.</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="App navigation">
+    <button class="nav-button active" type="button" data-view="tasks" aria-label="View tasks">
+      <span class="nav-icon" aria-hidden="true">home</span>
+    </button>
+    <button class="nav-button add" id="navAddTask" type="button" aria-label="Add task">
+      <span class="nav-icon" aria-hidden="true">AddTask+</span>
+    </button>
+    <button class="nav-button" type="button" data-view="calendar" aria-label="Calendar">
+      <span class="nav-icon" aria-hidden="true">calender</span>
+    </button>
+    <button class="nav-button" type="button" data-view="settings" aria-label="Settings">
+      <span class="nav-icon" aria-hidden="true">setting</span>
+    </button>
+  </nav>
+
+  <dialog class="task-dialog" id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-header">
+        <h2 id="formTitle">Add task</h2>
+        <button class="ghost-button" id="closeTaskForm" type="button" aria-label="Close">x</button>
+      </div>
+
+      <label for="taskTitle">Task title</label>
+      <input id="taskTitle" type="text" placeholder="Example: Finish assignment" required>
+
+      <label for="taskDetails">Details</label>
+      <textarea id="taskDetails" rows="3" placeholder="Optional notes"></textarea>
+
+      <div class="form-row">
+        <div>
+          <label for="taskStartDate">Start date</label>
+          <input id="taskStartDate" type="date" required>
+        </div>
+        <div>
+          <label for="taskDueDate">Due date</label>
+          <input id="taskDueDate" type="date">
+        </div>
+      </div>
+
+      <button class="primary-button" type="submit" id="saveTaskButton">Save task</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
